@@ -1,0 +1,120 @@
+/*-------------------------------------------------------------------------
+    Menu-Driven Queue Program in C
+    Operations:
+        1. ENQUEUE (insert one element at a time)
+        2. Display Queue
+        3. DEQUEUE (remove from front)
+        4. Exit
+---------------------------------------------------------------------------*/
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Queue Node Structure */
+typedef struct QueueType {
+    int NUM;
+    struct QueueType *NEXT;
+} QUEUENODE;
+
+QUEUENODE *FRONT, *REAR;
+
+/* Function prototypes */
+void InitQueue();
+void EnQueue(int NUM);
+void PrintQueue();
+void DeQueue();
+
+int main() {
+    int NUM, choice;
+
+    InitQueue(); // Initialize queue once at the start
+
+    while (1) {
+        /* Display Menu */
+        printf("\nMenu:\n");
+        printf("1. Insert into QUEUE (ENQUEUE)\n");
+        printf("2. Display the contents of the QUEUE\n");
+        printf("3. Remove from QUEUE (DEQUEUE)\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter element to enqueue: ");
+                scanf("%d", &NUM);
+                EnQueue(NUM);
+                break;
+
+            case 2:
+                PrintQueue();
+                break;
+
+            case 3:
+                DeQueue();
+                break;
+
+            case 4:
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+/* Initialize Queue */
+void InitQueue() {
+    FRONT = REAR = NULL;
+}
+
+/* Insert element at rear of queue */
+void EnQueue(int NUM) {
+    QUEUENODE *NODE = (QUEUENODE *)malloc(sizeof(QUEUENODE));
+    NODE->NUM = NUM;
+    NODE->NEXT = NULL;
+
+    if (FRONT == NULL) { // Empty queue
+        FRONT = REAR = NODE;
+        return;
+    }
+
+    REAR->NEXT = NODE; // Link new node at rear
+    REAR = NODE;       // Update rear pointer
+}
+
+/* Display all elements in queue */
+void PrintQueue() {
+    QUEUENODE *CURR = FRONT;
+
+    if (FRONT == NULL) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    printf("Queue elements: ");
+    while (CURR != NULL) {
+        printf("%d\t", CURR->NUM);
+        CURR = CURR->NEXT;
+    }
+    printf("\n");
+}
+
+/* Remove element from front of queue */
+void DeQueue() {
+    if (FRONT == NULL) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    QUEUENODE *CURR = FRONT;
+    FRONT = FRONT->NEXT;
+
+    if (FRONT == NULL) { // Queue became empty
+        REAR = NULL;
+    }
+
+    printf("Dequeued element: %d\n", CURR->NUM);
+    free(CURR);
+}

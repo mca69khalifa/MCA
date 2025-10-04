@@ -1,0 +1,143 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure for the linked list
+typedef struct ListType {
+    int Data;
+    struct ListType *Next;
+} LISTNODE;
+
+// Global variable
+LISTNODE *Head;
+
+// Function Prototypes
+void Initialize();
+void InputNode(int num);
+void PrintList(LISTNODE *Head);
+int DeleteFirstNode();
+int SearchNum(int num);
+
+int main() {
+    int n, num, i, choice;
+    Initialize();
+
+    while (1) {
+        printf("\n_____MENU DRIVEN____\n");
+        printf("1. Insert numbers\n");
+        printf("2. Display list\n");
+        printf("3. Delete first node\n");
+        printf("4. Search for a number\n");
+        printf("5. EXIT\n");
+        printf("Enter the choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: // Insert nodes
+                printf("Enter the value of n: ");
+                scanf("%d", &n);
+                printf("Enter %d elements: ", n);
+                for (i = 0; i < n; i++) {
+                    scanf("%d", &num);
+                    InputNode(num);
+                }
+                break;
+
+            case 2: // Display list
+                PrintList(Head);
+                break;
+
+            case 3: // Delete first node
+            {
+                int result = DeleteFirstNode();
+                if (result != -1)
+                    printf("Deleted first node: %d\n", result);
+                break;
+            }
+
+            case 4: // Search for a number
+                printf("Enter the number to search: ");
+                scanf("%d", &num);
+                if (SearchNum(num))
+                    printf("%d found in the list\n", num);
+                else
+                    printf("%d not found in the list\n", num);
+                break;
+
+            case 5: // Exit
+                exit(0);
+
+            default:
+                printf("Invalid Choice\n");
+        }
+    }
+    return 0;
+}
+
+// Initialize list
+void Initialize() {
+    Head = NULL;
+}
+
+// Insert node at end
+void InputNode(int num) {
+    LISTNODE *Node, *Curr;
+    Node = (LISTNODE *)malloc(sizeof(LISTNODE));
+    Node->Data = num;
+    Node->Next = NULL;
+
+    if (Head == NULL) {
+        Head = Node;
+        return;
+    }
+
+    Curr = Head;
+    while (Curr->Next != NULL) {
+        Curr = Curr->Next;
+    }
+    Curr->Next = Node;
+}
+
+// Display list
+void PrintList(LISTNODE *Head) {
+    LISTNODE *Curr = Head;
+    if (Head == NULL) {
+        printf("No list exists\n");
+        return;
+    }
+    printf("List: ");
+    while (Curr != NULL) {
+        printf("%d\t", Curr->Data);
+        Curr = Curr->Next;
+    }
+    printf("\n");
+}
+
+// Delete first node
+int DeleteFirstNode() {
+    LISTNODE *Curr;
+    int num;
+    if (Head == NULL) {
+        printf("No list exists\n");
+        return -1;
+    }
+    Curr = Head;
+    Head = Head->Next;
+    num = Curr->Data;
+    free(Curr);
+    return num;
+}
+
+// Search number
+int SearchNum(int num) {
+    LISTNODE *Curr = Head;
+    if (Head == NULL) {
+        printf("No list exists\n");
+        return 0;
+    }
+    while (Curr != NULL) {
+        if (Curr->Data == num)
+            return 1;
+        Curr = Curr->Next;
+    }
+    return 0;
+}

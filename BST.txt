@@ -1,0 +1,156 @@
+/*-----------------------------------------------------------------------
+    Menu Driven Binary Search Tree Program
+    Options:
+        1. Insert a number
+        2. Inorder traversal
+        3. Preorder traversal
+        4. Postorder traversal
+        5. Search for a number
+        6. Exit
+-----------------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct TreeType {
+    int DATA;
+    struct TreeType *LEFT, *RIGHT;
+} TREENODE;
+
+TREENODE *ROOT;
+
+// Function prototypes
+void InitTree();
+void InsertTreeNode(int NUM);
+void Inorder(TREENODE *ROOT);
+void Preorder(TREENODE *ROOT);
+void Postorder(TREENODE *ROOT);
+int SearchNode(TREENODE *ROOT, int NUM);
+
+int main() {
+    int NUM, choice;
+
+    InitTree();
+
+    while (1) {
+        printf("\nMenu:\n");
+        printf("1. Insert into BST\n");
+        printf("2. Inorder Traversal\n");
+        printf("3. Preorder Traversal\n");
+        printf("4. Postorder Traversal\n");
+        printf("5. Search for a number\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter element: ");
+                scanf("%d", &NUM);
+                InsertTreeNode(NUM);
+                break;
+            case 2:
+                printf("Inorder Traversal: ");
+                Inorder(ROOT);
+                printf("\n");
+                break;
+            case 3:
+                printf("Preorder Traversal: ");
+                Preorder(ROOT);
+                printf("\n");
+                break;
+            case 4:
+                printf("Postorder Traversal: ");
+                Postorder(ROOT);
+                printf("\n");
+                break;
+            case 5:
+                printf("Enter number to search: ");
+                scanf("%d", &NUM);
+                if (SearchNode(ROOT, NUM))
+                    printf("%d found in BST.\n", NUM);
+                else
+                    printf("%d not found in BST.\n", NUM);
+                break;
+            case 6:
+                exit(0);
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+// Initialize the BST
+void InitTree() {
+    ROOT = NULL;
+}
+
+// Insert a node into BST
+void InsertTreeNode(int NUM) {
+    TREENODE *CURR, *NODE, *PREV;
+    NODE = (TREENODE*)malloc(sizeof(TREENODE));
+    NODE->DATA = NUM;
+    NODE->LEFT = NODE->RIGHT = NULL;
+
+    if (ROOT == NULL) {
+        ROOT = NODE;
+        return;
+    }
+
+    CURR = ROOT;
+    while (CURR) {
+        PREV = CURR;
+        if (NUM > CURR->DATA)
+            CURR = CURR->RIGHT;
+        else
+            CURR = CURR->LEFT;
+    }
+
+    if (NUM > PREV->DATA)
+        PREV->RIGHT = NODE;
+    else
+        PREV->LEFT = NODE;
+}
+
+// Inorder traversal
+void Inorder(TREENODE *ROOT) {
+    if (ROOT) {
+        Inorder(ROOT->LEFT);
+        printf("%d\t", ROOT->DATA);
+        Inorder(ROOT->RIGHT);
+    }
+}
+
+// Preorder traversal
+void Preorder(TREENODE *ROOT) {
+    if (ROOT) {
+        printf("%d\t", ROOT->DATA);
+        Preorder(ROOT->LEFT);
+        Preorder(ROOT->RIGHT);
+    }
+}
+
+// Postorder traversal
+void Postorder(TREENODE *ROOT) {
+    if (ROOT) {
+        Postorder(ROOT->LEFT);
+        Postorder(ROOT->RIGHT);
+        printf("%d\t", ROOT->DATA);
+    }
+}
+
+// Iterative search in BST
+int SearchNode(TREENODE *ROOT, int NUM) {
+    TREENODE *CURR = ROOT;
+    while (CURR != NULL) {
+        if (NUM == CURR->DATA)
+            return 1; // Found
+        else if (NUM < CURR->DATA)
+            CURR = CURR->LEFT;
+        else
+            CURR = CURR->RIGHT;
+    }
+    return 0; // Not found
+}

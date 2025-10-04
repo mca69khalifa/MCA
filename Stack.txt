@@ -1,0 +1,101 @@
+/*---------------------------------------------------------------
+   Menu driven program to show the working of a STACK
+----------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define SIZE 5 
+
+typedef struct StackType {
+    int A[SIZE];
+    int Top;
+} STACK;
+
+STACK S;
+
+void push(int Num);
+int pop();
+void InitStack();
+void displayStack();
+
+int main() {
+    int choice, value, n, i;
+    InitStack();
+    
+    while (1) {
+        printf("\nStack Menu:\n");
+        printf("1. Push \n");
+        printf("2. Pop\n");
+        printf("3. Display Stack\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch (choice) {
+            case 1:
+                printf("Enter how many values to push: ");
+                scanf("%d", &n);
+                printf("Enter %d values: ", n);
+                for (i = 0; i < n; i++) {
+                    scanf("%d", &value);
+                    push(value);
+                }
+                break;
+            case 2:
+                value = pop();
+                if (value != -1) {
+                    printf("Popped value: %d\n", value);
+                }
+                break;
+            case 3:
+                displayStack();
+                break;
+            case 4:
+                exit(0);
+            default:
+                printf("Invalid Choice\n");
+        }
+    }
+
+    return 0;
+}
+
+//-----------------------------------
+void push(int Num) {
+    if (S.Top == SIZE - 1) {
+        printf("Stack is Full\n");
+    } else {
+        S.Top++;
+        S.A[S.Top] = Num;
+    }
+}
+
+//-----------------------------------
+int pop() {
+    if (S.Top == -1) {
+        printf("Stack is Empty\n");
+        return -1; 
+    } else {
+        return S.A[S.Top--];
+    }
+}
+
+//-----------------------------------
+void InitStack() {
+    S.Top = -1; 
+}
+
+//-----------------------------------
+void displayStack() {
+    int i;
+    if (S.Top == -1) {
+        printf("Stack is Empty\n");
+    } else {
+        printf("Stack elements (Top to Bottom): ");
+        for (i = S.Top; i >= 0; i--) {
+            printf("%d\t", S.A[i]);
+        }
+        printf("\n");
+    }
+}

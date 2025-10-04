@@ -1,0 +1,167 @@
+/*------------------------------------------
+Menu_Driven_OrderedList.c
+A program to implement menu driven program for ordered List
+7/7/25
+----------------------------------------------*/
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct ListType {
+    int Data;
+    struct ListType *Next;
+} LISTNODE;
+
+LISTNODE *Head;
+
+/* Function prototypes */
+void InitList();
+void InsertList(int num);
+void PrintList(LISTNODE *Head);
+void DeleteListNode(int num);
+void ReverseList();
+
+int main() {
+    int i, n, num, choice;
+    InitList();
+
+    while (1) {
+        printf("\nMENU DRIVEN PROGRAM");
+        printf("\n1. Enter the elements");
+        printf("\n2. Display the elements");
+        printf("\n3. Reverse the list");
+        printf("\n4. Delete the element");
+        printf("\n5. Exit");
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter the value of n: ");
+                scanf("%d", &n);
+                printf("Enter the elements: ");
+                for (i = 0; i < n; i++) {
+                    scanf("%d", &num);
+                    InsertList(num);
+                }
+                break;
+
+            case 2:
+                printf("Ordered List: ");
+                PrintList(Head);
+                break;
+
+            case 3:
+                ReverseList();
+                printf("List reversed.\n");
+                PrintList(Head);
+                break;
+
+            case 4:
+                printf("Enter the number to be deleted: ");
+                scanf("%d", &num);
+                DeleteListNode(num);
+                printf("After deleting: ");
+                PrintList(Head);
+                break;
+
+            case 5:
+                exit(0);
+
+            default:
+                printf("Invalid Choice.\n");
+        }
+    }
+
+    return 0;
+}
+
+/* Initialize list */
+void InitList() {
+    Head = NULL;
+}
+
+/* Insert a number into the ordered list */
+void InsertList(int num) {
+    LISTNODE *Curr, *Prev, *Node;
+    Node = (LISTNODE *)malloc(sizeof(LISTNODE));
+    Node->Data = num;
+    Node->Next = NULL;
+
+    if (Head == NULL) {
+        Head = Node;
+        return;
+    }
+
+    if (num <= Head->Data) {
+        Node->Next = Head;
+        Head = Node;
+        return;
+    }
+
+    Curr = Head;
+    while (Curr && num > Curr->Data) {
+        Prev = Curr;
+        Curr = Curr->Next;
+    }
+    Prev->Next = Node;
+    Node->Next = Curr;
+}
+
+/* Delete a node from the list */
+void DeleteListNode(int num) {
+    LISTNODE *Curr, *Prev;
+
+    if (Head == NULL) {
+        printf("No list exists\n");
+        return;
+    }
+
+    if (num == Head->Data) {
+        Curr = Head;
+        Head = Head->Next;
+        free(Curr);
+        return;
+    }
+
+    Curr = Head;
+    while (Curr != NULL) {
+        if (num == Curr->Data) {
+            Prev->Next = Curr->Next;
+            free(Curr);
+            return;
+        }
+        Prev = Curr;
+        Curr = Curr->Next;
+    }
+
+    printf("%d not Found\n", num);
+}
+
+/* Print the list */
+void PrintList(LISTNODE *Head) {
+    LISTNODE *Curr = Head;
+
+    if (Head == NULL) {
+        printf("No list exists\n");
+        return;
+    }
+
+    while (Curr != NULL) {
+        printf("%d\t", Curr->Data);
+        Curr = Curr->Next;
+    }
+    printf("\n");
+}
+
+/* Reverse the list */
+void ReverseList() {
+    LISTNODE *Prev = NULL, *Curr = Head, *Next = NULL;
+
+    while (Curr != NULL) {
+        Next = Curr->Next;
+        Curr->Next = Prev;
+        Prev = Curr;
+        Curr = Next;
+    }
+    Head = Prev;
+}

@@ -1,0 +1,77 @@
+/*------------------------------------------------------------------
+Check if a string is palindrome using stack
+------------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <string.h>
+
+#define size 100
+
+typedef struct StackType {
+    char A[size];
+    int Top;
+} STACK;
+STACK S;
+
+void InitStack();
+void Push(char ch);
+char Pop();
+int IsPalindromeUsingStack(char Str[]);
+
+int main() {
+    char Str[size];
+
+    printf("Enter a string: ");
+    scanf("%s", Str);
+
+    if (IsPalindromeUsingStack(Str))
+        printf("The string is a palindrome.\n");
+    else
+        printf("The string is NOT a palindrome.\n");
+
+    return 0;
+}
+
+// Function to check palindrome
+int IsPalindromeUsingStack(char Str[]) {
+    int len = strlen(Str);
+    InitStack();
+
+    // Push all characters into the stack
+    for (int i = 0; i < len; i++) {
+        Push(Str[i]);
+    }
+
+    // Pop characters and compare with original string
+    for (int i = 0; i < len; i++) {
+        if (Str[i] != Pop()) {
+            return 0; // Not palindrome
+        }
+    }
+
+    return 1; // Palindrome
+}
+
+// Stack functions
+void InitStack() {
+    S.Top = -1;  
+}
+
+void Push(char ch) {
+    if (S.Top == size - 1) {
+        printf("Stack overflow\n");
+        return;
+    }
+    S.Top++;
+    S.A[S.Top] = ch;
+}
+
+char Pop() {
+    if (S.Top == -1) {
+        printf("Stack underflow\n");
+        return -1;
+    }
+    char ch = S.A[S.Top];
+    S.Top--;
+    return ch;
+}

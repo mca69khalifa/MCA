@@ -1,0 +1,68 @@
+/*--------------------------------------------------------------------------------
+Write a program in C to input some numbers into an array and 
+sort them using SELECTION SORT.
+---------------------------------------------------------------------------------
+--------------------------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function prototypes
+void input(int N, int A[20]);
+void output(int N, int A[20]);
+void selectionSort(int N, int A[20]);
+
+int main() {
+    int N, A[20];
+
+    printf("Enter size of array: ");
+    scanf("%d", &N);
+
+    printf("\nEnter elements of array: ");
+    input(N, A);
+
+    printf("\nDisplay elements of array: ");
+    output(N, A);
+
+    printf("\n\nDisplay sorted array: ");
+    selectionSort(N, A);
+
+    return 0;
+}
+
+//-----------------------------------
+void input(int N, int A[20]) {
+    int i;
+    for(i = 0; i < N; i++) {
+        scanf("%d", &A[i]);
+    }
+}
+
+//-----------------------------------
+void output(int N, int A[20]) {
+    int i;
+    for(i = 0; i < N; i++) {
+        printf("%d ", A[i]);
+    }
+}
+
+//-----------------------------------
+void selectionSort(int N, int A[20]) {
+    int i, j, temp, min;
+
+    for(i = 0; i < N-1; i++) {
+        min = i;  // Assume the smallest element is at i
+        for(j = i+1; j < N; j++) {
+            if(A[j] < A[min]) {
+                min = j; // Found smaller element
+            }
+        }
+        // Swap A[i] with A[min]
+        temp = A[min];
+        A[min] = A[i];
+        A[i] = temp;
+    }
+
+    // Print sorted array
+    output(N, A);
+}

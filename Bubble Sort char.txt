@@ -1,0 +1,57 @@
+#include <stdio.h>
+#include <string.h>
+
+// Function prototypes
+void input(char arr[20][50], int n);
+void output(char arr[20][50], int n);
+void bubbleSort(char arr[20][50], int n);
+
+int main() {
+    int n;
+    char arr[20][50];
+
+    printf("Enter number of strings: ");
+    scanf("%d", &n);
+
+    printf("Enter %d strings:\n", n);
+    input(arr, n);
+
+    printf("\nStrings before sorting:\n");
+    output(arr, n);
+
+    bubbleSort(arr, n);
+
+    printf("\nStrings after Bubble Sort:\n");
+    output(arr, n);
+
+    return 0;
+}
+
+// Function to input strings
+void input(char arr[20][50], int n) {
+    for (int i = 0; i < n; i++) {
+        scanf("%s", arr[i]);
+    }
+}
+
+// Function to output strings
+void output(char arr[20][50], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%s\n", arr[i]);
+    }
+}
+
+// Bubble Sort for strings
+void bubbleSort(char arr[20][50], int n) {
+    char temp[50];
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (strcmp(arr[j], arr[j + 1]) > 0) {
+                // Swap strings
+                strcpy(temp, arr[j]);
+                strcpy(arr[j], arr[j + 1]);
+                strcpy(arr[j + 1], temp);
+            }
+        }
+    }
+}
